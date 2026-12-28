@@ -1,0 +1,15 @@
+{
+  "appId": "in.phsbysdas.app",
+  "appName": "PHS by S Das",
+  "webDir": "www",
+  "backgroundColor": "#231F20",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "adjustMarginsForEdgeToEdge": "disable"
+  }
+}

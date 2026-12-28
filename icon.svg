@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" aria-label="PHS by S Das">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="512" height="512" rx="96"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect width="512" height="512" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="512" height="24" fill="#231F20"/>
+    <rect x="0" y="488" width="512" height="24" fill="#E31E24"/>
+    <rect x="64" y="176" width="96" height="96" rx="6" fill="#231F20"/>
+    <rect x="90" y="202" width="44" height="44" rx="2" fill="#E31E24"/>
+    <rect x="103" y="215" width="18" height="18" fill="#FFFFFF"/>
+    <text x="178" y="224" font-family="Montserrat, Arial, sans-serif" font-size="52" font-weight="800" fill="#231F20" textLength="272" lengthAdjust="spacingAndGlyphs">JOHNSON</text>
+    <text x="178" y="268" font-family="Montserrat, Arial, sans-serif" font-size="39" font-weight="700" fill="#E31E24" textLength="272" lengthAdjust="spacingAndGlyphs">BATHWARE</text>
+    <rect x="116" y="314" width="280" height="58" rx="29" fill="#231F20"/>
+    <text x="256" y="352" font-family="Montserrat, Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">PHS by S Das</text>
+  </g>
+</svg>
