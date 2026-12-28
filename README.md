@@ -1,11 +1,12 @@
 # PHS by S Das — GitHub Actions Android APK Build
 
-This extracted folder is ready to push straight to a **GitHub** repository (Private or Public).
+This extracted folder contains your GitHub Actions workflow, Capacitor 7 config, PWA assets, launcher icons, and update guide for **PHS by S Das**.
 
 ## Quick Steps
-1. Make sure `index.html` (your latest **PHS by S Das** HTML file) is in this root folder.
-2. Push this folder to GitHub using **GitHub Desktop** or `git push` so `.github/workflows/build-apk.yml` is preserved.
-   - *Warning:* Do NOT upload the un-extracted `.zip` file, and note GitHub's web uploader skips hidden `.github/` folders unless you create `.github/workflows/build-apk.yml` manually via **Add file -> Create new file**.
+1. Make sure `index.html` (renamed from the latest `johnson-bathware-studio.html`) is present in the root folder.
+2. Push this extracted folder to GitHub using **GitHub Desktop** or `git push` so `.github/workflows/build-apk.yml` is preserved.
+   - *Warning:* Do NOT upload the raw `.zip` file — GitHub does not unzip files automatically.
+   - *Phone / Browser only:* Upload all visible root files, then tap **Add file -> Create new file**, name it `.github/workflows/build-apk.yml`, and paste its contents.
 3. Open the **Actions** tab on GitHub — the workflow compiles your Android `.apk` in ~3-5 minutes.
 4. Open the completed run -> scroll to **Artifacts** -> download **`PHS-by-S-Das-Android-APK`** -> unzip to get your **`.apk`**.
 
@@ -15,10 +16,4 @@ This extracted folder is ready to push straight to a **GitHub** repository (Priv
 *(Change default passwords inside Admin -> Users & Salesmen after signing in.)*
 
 ## Update Without Losing Data (Permanent Signing)
-Add these 4 repository secrets **once** under **Settings -> Secrets and variables -> Actions**:
-- `ANDROID_KEYSTORE_BASE64`
-- `ANDROID_KEYSTORE_PASSWORD`
-- `ANDROID_KEY_ALIAS`
-- `ANDROID_KEY_PASSWORD`
-
-With those 4 secrets set, every future run produces a permanently signed `-release.apk` that updates cleanly over the old app with zero uninstall and zero data loss.
+See `UPDATE_WITHOUT_DATA_LOSS.md` inside this folder for the 4 GitHub repository secrets that generate a permanently signed `-release.apk` (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`).

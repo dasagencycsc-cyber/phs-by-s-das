@@ -1,5 +1,4 @@
 const CACHE_NAME = 'phs-by-s-das-pwa-v1';
-
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 const OPTIONAL_ICONS = ['./icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
