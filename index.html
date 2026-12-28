@@ -168,9 +168,9 @@
           </div>
           <p class="hidden md:block text-xs text-gray-600 leading-relaxed">Sign in with your assigned Login ID and Password to create orders, export quotes, or view multi-year territory sales statistics.</p>
           <ul class="hidden md:block space-y-2 text-xs text-gray-700 pt-1">
-            <li class="flex items-start gap-2"><span class="text-jbdRed font-bold">✓</span><span><strong>Admin Control App:</strong> Add salesmen, create IDs &amp; passwords, lock reports &amp; monitor all orders</span></li>
+            <li class="flex items-start gap-2"><span class="text-jbdRed font-bold">✓</span><span><strong>Admin Control App:</strong> Add salesmen, control who sees Statistics, lock reports &amp; monitor all orders</span></li>
             <li class="flex items-start gap-2"><span class="text-jbdRed font-bold">✓</span><span><strong>Salesman Portal:</strong> Complete Oct 2026 catalog (20/page), BOQ &amp; branded PDF/Excel/DOC orders</span></li>
-            <li class="flex items-start gap-2"><span class="text-jbdRed font-bold">✓</span><span><strong>Protected Reports:</strong> Multi-FY Sales Statistics strictly Read-Only for salesmen</span></li>
+            <li class="flex items-start gap-2"><span class="text-jbdRed font-bold">✓</span><span><strong>Protected Reports:</strong> Multi-FY Sales Statistics visible only to permitted users</span></li>
           </ul>
         </div>
         <div class="hidden md:flex pt-3 border-t border-gray-200 items-center justify-between gap-2">
@@ -687,7 +687,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h3 id="admin-user-modal-title" class="font-bold text-base">Add New Salesman</h3>
-            <p class="text-[11px] text-gray-300">Create Login ID &amp; Password for your team member</p>
+            <p class="text-[11px] text-gray-300">Create Login ID, Password &amp; Statistics access</p>
           </div>
           <button type="button" onclick="closeAdminUserModal()" class="w-9 h-9 rounded-full bg-white/10 text-gray-200 hover:text-white text-xl leading-none flex items-center justify-center">&times;</button>
         </div>
@@ -702,7 +702,7 @@
           <div>
             <label class="block text-[10px] font-bold uppercase text-gray-500 mb-1">Role *</label>
             <select id="au-role" class="w-full min-h-[42px] rounded-xl border border-gray-300 px-2.5 py-2 text-xs font-bold">
-              <option value="salesman" selected>Salesman (Read-Only Reports)</option>
+              <option value="salesman" selected>Salesman</option>
               <option value="admin">Admin (Full Control)</option>
             </select>
           </div>
@@ -734,7 +734,19 @@
             <input id="au-max-disc" type="number" min="0" max="50" inputmode="numeric" value="20" class="w-full min-h-[42px] rounded-xl border border-gray-300 px-3 py-2 text-xs font-bold tabular-nums" />
           </div>
         </div>
-        <label class="flex items-center gap-2.5 text-xs font-semibold text-gray-700 cursor-pointer pt-1">
+
+        <!-- Per-Salesman Statistics Visibility Control -->
+        <div id="au-stats-perm-wrap" class="rounded-xl bg-blue-50/70 border border-blue-200 p-3">
+          <label class="flex items-start gap-2.5 text-xs font-bold text-jbdDark cursor-pointer">
+            <input id="au-can-stats" type="checkbox" checked class="accent-jbdRed rounded w-4 h-4 mt-0.5 shrink-0" />
+            <div>
+              <span>Allow Sales Statistics Access</span>
+              <p id="au-can-stats-note" class="text-[10.5px] font-normal text-gray-600 mt-0.5 leading-snug">Uncheck to completely hide the Statistics tab, charts, and dealer sales data for this salesman.</p>
+            </div>
+          </label>
+        </div>
+
+        <label class="flex items-center gap-2.5 text-xs font-semibold text-gray-700 cursor-pointer pt-0.5">
           <input id="au-active" type="checkbox" checked class="accent-jbdRed rounded w-4 h-4" />
           <span>Account Active (Allow Sign In)</span>
         </label>
@@ -1046,12 +1058,12 @@
     <div class="text-center max-w-2xl mx-auto mb-5 sm:mb-8">
       <span class="inline-block text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-jbdRed/10 text-jbdRed border border-jbdRed/25 mb-2.5">PHS by S Das • Johnson Bathware</span>
       <h1 class="text-xl sm:text-4xl font-extrabold font-brand text-jbdDark tracking-tight">Choose Your Workspace</h1>
-      <p class="text-xs sm:text-sm text-gray-500 mt-1.5">Create branded Johnson Bathware orders or analyze multi-year dealer sales growth across upcoming Financial Years.</p>
+      <p id="hub-subtitle" class="text-xs sm:text-sm text-gray-500 mt-1.5">Create branded Johnson Bathware orders or analyze multi-year dealer sales growth across upcoming Financial Years.</p>
     </div>
 
     <div id="hub-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
       <!-- Option 1: Make Order -->
-      <div onclick="switchMainSection('order')" class="group cursor-pointer bg-white rounded-2xl border-2 border-gray-200 hover:border-jbdRed active:scale-[0.99] p-5 sm:p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between gap-4 sm:gap-5">
+      <div id="hub-card-order" onclick="switchMainSection('order')" class="group cursor-pointer bg-white rounded-2xl border-2 border-gray-200 hover:border-jbdRed active:scale-[0.99] p-5 sm:p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between gap-4 sm:gap-5">
         <div class="space-y-3 sm:space-y-4">
           <div class="flex items-center justify-between">
             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-red-50 text-jbdRed flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-105 transition">📝</div>
@@ -1078,8 +1090,8 @@
         </div>
       </div>
 
-      <!-- Option 2: Sales Statistics -->
-      <div onclick="switchMainSection('stats')" class="group cursor-pointer bg-white rounded-2xl border-2 border-gray-200 hover:border-jbdDark active:scale-[0.99] p-5 sm:p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between gap-4 sm:gap-5">
+      <!-- Option 2: Sales Statistics (Controlled Per Salesman by Admin) -->
+      <div id="hub-card-stats" onclick="switchMainSection('stats')" class="group cursor-pointer bg-white rounded-2xl border-2 border-gray-200 hover:border-jbdDark active:scale-[0.99] p-5 sm:p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between gap-4 sm:gap-5">
         <div class="space-y-3 sm:space-y-4">
           <div class="flex items-center justify-between">
             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-100 text-jbdDark flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-105 transition">📊</div>
@@ -1115,7 +1127,7 @@
           </div>
           <div>
             <h2 class="text-lg sm:text-2xl font-extrabold text-jbdDark group-hover:text-amber-700 transition">Admin Control App</h2>
-            <p class="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">Add salesmen, generate IDs &amp; passwords, monitor team orders, lock sales reports read-only &amp; inspect audit logs.</p>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">Add salesmen, control who sees Statistics, monitor team orders, lock sales reports read-only &amp; inspect audit logs.</p>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-0.5">
             <div class="rounded-xl bg-jbdCanvas p-2.5 text-center border border-gray-200/80">
@@ -1137,7 +1149,7 @@
 
     <div class="mt-4 sm:mt-6 bg-white rounded-2xl border border-gray-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
       <div class="text-xs text-gray-600">
-        <strong class="text-jbdDark">Quick Actions:</strong> Jump straight to uploading reports, reviewing orders, or branding.
+        <strong class="text-jbdDark">Quick Actions:</strong> <span id="hub-quick-text">Jump straight to uploading reports, reviewing orders, or branding.</span>
       </div>
       <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
         <button type="button" id="hub-quick-upload" onclick="switchMainSection('stats'); openStatsImportModal(); switchStatsImportTab('file');" class="min-h-[42px] px-4 py-2 rounded-xl bg-jbdRed hover:bg-red-700 text-white text-xs font-bold transition">📂 Upload Multi-FY Excel / CSV</button>
@@ -1518,7 +1530,7 @@
           <h2 class="text-base sm:text-xl font-extrabold font-brand text-jbdDark">⚙️ Admin Control App</h2>
           <span id="adm-cloud-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">Active</span>
         </div>
-        <p class="text-[11px] text-gray-500 mt-0.5">Manage salesmen IDs/passwords, monitor team orders, lock reports &amp; audit logs.</p>
+        <p class="text-[11px] text-gray-500 mt-0.5">Manage salesmen IDs/passwords, control who can view Statistics, monitor orders &amp; audit logs.</p>
       </div>
       <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
         <button type="button" onclick="openAdminUserModal(null)" class="min-h-[42px] px-4 py-2 rounded-xl bg-jbdRed hover:bg-red-700 text-white text-xs font-bold transition shadow-sm">+ Add Salesman (ID &amp; Pass)</button>
@@ -1535,7 +1547,7 @@
       <div class="bg-white rounded-xl border border-gray-200 p-3 sm:p-4 shadow-sm border-l-4 border-l-blue-600">
         <div class="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-gray-500">Active Salesmen</div>
         <div id="adm-kpi-salesmen" class="text-xl sm:text-2xl font-extrabold text-blue-700 tabular-nums mt-1">0</div>
-        <div class="text-[10.5px] text-gray-500 mt-0.5">Can sign in &amp; order</div>
+        <div id="adm-kpi-stats-access" class="text-[10.5px] text-gray-500 mt-0.5">0 with Stats access</div>
       </div>
       <div class="bg-white rounded-xl border border-gray-200 p-3 sm:p-4 shadow-sm border-l-4 border-l-emerald-600">
         <div class="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-gray-500">Team Orders</div>
@@ -1545,7 +1557,7 @@
       <div class="bg-white rounded-xl border border-gray-200 p-3 sm:p-4 shadow-sm border-l-4 border-l-jbdRed">
         <div class="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-gray-500">Order Value</div>
         <div id="adm-kpi-order-val" class="text-lg sm:text-2xl font-extrabold text-jbdRed tabular-nums mt-1">₹0</div>
-        <div class="text-[10px] text-gray-500 mt-0.5">Combined payable</div>
+        <div class="text-[10.5px] text-gray-500 mt-0.5">Combined payable</div>
       </div>
     </div>
 
@@ -1561,14 +1573,24 @@
       <div id="atab-users" class="p-3 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="flex flex-col sm:flex-row sm:items-center gap-2 flex-1">
-            <input id="adm-user-search" type="text" placeholder="Search name, ID, territory, phone..." oninput="renderAdminUsers()" class="w-full sm:w-72 min-h-[42px] rounded-xl border border-gray-300 px-3 py-2 text-xs" />
-            <select id="adm-user-role-filter" onchange="renderAdminUsers()" class="min-h-[42px] rounded-xl border border-gray-300 px-3 py-2 text-xs font-semibold bg-white">
-              <option value="All">All Roles</option>
-              <option value="salesman">Salesmen Only</option>
-              <option value="admin">Admins Only</option>
-            </select>
+            <input id="adm-user-search" type="text" placeholder="Search name, ID, territory, phone..." oninput="renderAdminUsers()" class="w-full sm:w-64 min-h-[42px] rounded-xl border border-gray-300 px-3 py-2 text-xs" />
+            <div class="grid grid-cols-2 sm:flex gap-2">
+              <select id="adm-user-role-filter" onchange="renderAdminUsers()" class="min-h-[42px] rounded-xl border border-gray-300 px-2.5 py-2 text-xs font-semibold bg-white">
+                <option value="All">All Roles</option>
+                <option value="salesman">Salesmen Only</option>
+                <option value="admin">Admins Only</option>
+              </select>
+              <select id="adm-user-stats-filter" onchange="renderAdminUsers()" class="min-h-[42px] rounded-xl border border-gray-300 px-2.5 py-2 text-xs font-semibold bg-white">
+                <option value="All">All Stats Access</option>
+                <option value="allowed">Stats Allowed</option>
+                <option value="hidden">Stats Hidden</option>
+              </select>
+            </div>
           </div>
           <button type="button" onclick="openAdminUserModal(null)" class="min-h-[42px] px-4 py-2 rounded-xl bg-jbdDark hover:bg-neutral-800 text-white text-xs font-bold">+ Create Salesman</button>
+        </div>
+        <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1.5">
+          <span>💡 Tap any pill under <strong>Stats Access</strong> to instantly show or hide Sales Statistics for that salesman.</span>
         </div>
         <div class="md:hidden text-[10px] font-semibold text-gray-400 text-right px-1">&larr; Swipe sideways to manage &rarr;</div>
         <div class="overflow-x-auto touch-scroll-x rounded-xl border border-gray-200">
@@ -1580,6 +1602,7 @@
                 <th class="py-2.5 px-2.5">Territory &amp; Phone</th>
                 <th class="py-2.5 px-2.5 text-center">Max Disc</th>
                 <th class="py-2.5 px-2.5 text-right">Orders</th>
+                <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Stats Access</th>
                 <th class="py-2.5 px-2.5 text-center">Status</th>
                 <th class="py-2.5 px-3 text-center">Manage</th>
               </tr>
@@ -1634,14 +1657,14 @@
               <input id="adm-set-lock-reports" type="checkbox" checked class="accent-jbdRed mt-0.5 w-5 h-5 rounded shrink-0" onchange="saveAdminAppSettings()" />
               <div>
                 <div class="text-xs font-bold text-jbdDark">Lock Sales Statistics Report (Read-Only for Salesmen)</div>
-                <p class="text-[11px] text-gray-500 mt-0.5">Blocks salesmen from uploading Excel/CSV files, pasting data, adding/editing dealers, or modifying monthly sales cells.</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">Blocks permitted salesmen from uploading Excel/CSV files, pasting data, adding/editing dealers, or modifying monthly sales cells.</p>
               </div>
             </label>
             <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-gray-200 cursor-pointer">
               <input id="adm-set-allow-export" type="checkbox" checked class="accent-jbdRed mt-0.5 w-5 h-5 rounded shrink-0" onchange="saveAdminAppSettings()" />
               <div>
-                <div class="text-xs font-bold text-jbdDark">Allow Salesmen to Export Reports</div>
-                <p class="text-[11px] text-gray-500 mt-0.5">Uncheck if salesmen should only view statistics inside the app.</p>
+                <div class="text-xs font-bold text-jbdDark">Allow Permitted Salesmen to Export Reports</div>
+                <p class="text-[11px] text-gray-500 mt-0.5">Uncheck if salesmen with Stats access should only view statistics inside the app.</p>
               </div>
             </label>
             <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-gray-200 cursor-pointer">
@@ -1649,6 +1672,13 @@
               <div>
                 <div class="text-xs font-bold text-jbdDark">Salesman Order Approval Required</div>
                 <p class="text-[11px] text-gray-500 mt-0.5">When ON, salesmen save orders only as Draft or Pending.</p>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-gray-200 cursor-pointer">
+              <input id="adm-set-default-stats" type="checkbox" checked class="accent-jbdRed mt-0.5 w-5 h-5 rounded shrink-0" onchange="saveAdminAppSettings()" />
+              <div>
+                <div class="text-xs font-bold text-jbdDark">Allow Statistics for New Salesmen (Default)</div>
+                <p class="text-[11px] text-gray-500 mt-0.5">Pre-selects Statistics visibility when adding a new salesman (you can always override per person).</p>
               </div>
             </label>
             <div class="p-3.5 rounded-xl bg-white border border-gray-200 flex items-center justify-between gap-3">
@@ -1661,13 +1691,24 @@
           </div>
 
           <div class="rounded-xl border border-gray-200 bg-jbdCanvas p-3.5 sm:p-4 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-jbdDark">Storage &amp; Branding</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-jbdDark">Bulk Statistics Access &amp; Storage</h3>
+            <div class="p-3.5 rounded-xl bg-white border border-blue-200 space-y-2.5 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-jbdDark">Per-Salesman Statistics Visibility</span>
+                <span id="adm-stats-access-summary" class="font-bold px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[10px]">0 Allowed • 0 Hidden</span>
+              </div>
+              <p class="text-[11px] text-gray-500 leading-snug">Choose individually in <strong>Users &amp; Salesmen</strong>, or quickly toggle all salesman accounts at once:</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="bulkSetStatsAccess(true)" class="min-h-[40px] px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Allow Stats for All</button>
+                <button type="button" onclick="bulkSetStatsAccess(false)" class="min-h-[40px] px-3 py-2 rounded-xl bg-gray-800 hover:bg-jbdDark text-white text-xs font-bold transition">Hide Stats for All</button>
+              </div>
+            </div>
             <div class="p-3.5 rounded-xl bg-white border border-gray-200 space-y-2 text-xs">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-gray-600">Persistence Mode:</span>
                 <span id="adm-set-cloud-status" class="font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px]">Local Saved</span>
               </div>
-              <p class="text-[11px] text-gray-500">All users, orders, settings, brand logo, activity logs, and multi-FY sales reports are persisted in browser/app storage.</p>
+              <p class="text-[11px] text-gray-500">All users, permissions, orders, settings, brand logo, activity logs, and multi-FY sales reports are persisted in browser/app storage.</p>
             </div>
             <div class="p-3.5 rounded-xl bg-white border border-gray-200 space-y-2.5">
               <div class="text-xs font-bold text-jbdDark">Admin Quick Actions</div>
@@ -1724,7 +1765,7 @@
       <button type="button" id="bnav-btn-order" onclick="switchMainSection('order')" class="relative flex flex-col items-center justify-center gap-0.5 text-gray-500 font-semibold text-[10px] transition">
         <span class="text-lg leading-none">📝</span>
         <span>Order</span>
-        <span id="bnav-order-badge" class="hidden absolute top-1.5 right-[22%] min-w-[16px] h-4 px-1 rounded-full bg-jbdRed text-white text-[9px] font-extrabold flex items-center justify-center leading-none">0</span>
+        <span id="bnav-order-badge" class="hidden absolute top-1.5 left-1/2 translate-x-1 min-w-[16px] h-4 px-1 rounded-full bg-jbdRed text-white text-[9px] font-extrabold flex items-center justify-center leading-none">0</span>
       </button>
       <button type="button" id="bnav-btn-stats" onclick="switchMainSection('stats')" class="flex flex-col items-center justify-center gap-0.5 text-gray-500 font-semibold text-[10px] transition">
         <span class="text-lg leading-none">📊</span>
@@ -2025,13 +2066,14 @@
     }
 
     // =========================================================================
-    // 2. MULTI-USER AUTH, RBAC & ADMIN CONTROL PANEL
+    // 2. MULTI-USER AUTH, RBAC, PER-SALESMAN STATS ACCESS & ADMIN CONTROL PANEL
     // =========================================================================
     let appSettings = {
       lockReportsForSalesman: true,
       allowSalesmanExport: true,
       lockOrderStatusForSalesman: true,
-      defaultMaxDiscountPct: 20
+      defaultMaxDiscountPct: 20,
+      defaultCanViewStats: true
     };
     let usersList = [];
     let ordersCache = [];
@@ -2043,8 +2085,10 @@
     let activeMobilePane = 'catalog';
 
     function isAdmin() { return !!currentUser && currentUser.role === 'admin'; }
-    function canEditReports() { return isAdmin() || (!!currentUser && !appSettings.lockReportsForSalesman); }
-    function canExportReports() { return isAdmin() || (!!currentUser && appSettings.allowSalesmanExport !== false); }
+    function userHasStatsAccess(u) { return !!u && (u.role === 'admin' || u.canViewStats !== false); }
+    function canViewStats() { return userHasStatsAccess(currentUser); }
+    function canEditReports() { return isAdmin() || (!!currentUser && canViewStats() && !appSettings.lockReportsForSalesman); }
+    function canExportReports() { return isAdmin() || (!!currentUser && canViewStats() && appSettings.allowSalesmanExport !== false); }
     function getMaxAllowedDiscount() {
       if (isAdmin()) return 50;
       const cap = Number(currentUser?.maxDiscountPct);
@@ -2105,9 +2149,13 @@
     async function loadPersistentAppData() {
       const sSettings = safeLSGet(STORE_KEYS.settings, null);
       if (sSettings) appSettings = { ...appSettings, ...sSettings };
+      if (typeof appSettings.defaultCanViewStats !== 'boolean') appSettings.defaultCanViewStats = true;
       const sUsers = safeLSGet(STORE_KEYS.users, null);
       if (Array.isArray(sUsers) && sUsers.length) {
-        usersList = sUsers;
+        usersList = sUsers.map(u => ({
+          ...u,
+          canViewStats: u.role === 'admin' ? true : (u.canViewStats !== false)
+        }));
       } else {
         const adminSalt = generateSalt();
         const salesSalt = generateSalt();
@@ -2120,6 +2168,7 @@
             phone: '',
             territory: 'All Territory',
             maxDiscountPct: 50,
+            canViewStats: true,
             active: true,
             salt: adminSalt,
             passwordHash: await hashPassword('admin123', adminSalt),
@@ -2134,6 +2183,7 @@
             phone: '',
             territory: 'Bankura',
             maxDiscountPct: 20,
+            canViewStats: true,
             active: true,
             salt: salesSalt,
             passwordHash: await hashPassword('sales123', salesSalt),
@@ -2194,15 +2244,15 @@
       }
       user.lastLogin = new Date().toLocaleString('en-IN');
       safeLSSet(STORE_KEYS.users, usersList);
-      currentUser = { ...user };
+      currentUser = { ...user, canViewStats: userHasStatsAccess(user) };
       document.getElementById('login-pw-input').value = '';
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('mobile-bottom-nav').classList.remove('hidden');
-      logAudit('LOGIN', `Signed in as ${user.role.toUpperCase()} (${user.loginId})`);
+      logAudit('LOGIN', `Signed in as ${user.role.toUpperCase()} (${user.loginId})${user.role === 'salesman' ? ` [Stats: ${currentUser.canViewStats ? 'Allowed' : 'Hidden'}]` : ''}`);
       applyRoleUI();
       if (!selectedItems.length) loadPreset('ruby_pan');
       refreshOrderUI();
-      renderStatsAll();
+      if (canViewStats()) renderStatsAll();
       switchMainSection('home');
       showToast(`Welcome, ${user.name}!`);
     }
@@ -2223,6 +2273,7 @@
 
     function applyRoleUI() {
       const admin = isAdmin();
+      const showStats = canViewStats();
       const canEditRep = canEditReports();
       const canExpRep = canExportReports();
       const toggleEl = (id, show) => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', !show); };
@@ -2248,23 +2299,54 @@
         document.getElementById('mob-sheet-user-territory').textContent = currentUser.territory || (admin ? 'All Territory' : 'Assigned Area');
       }
 
-      // Sync Mobile Bottom Nav Grid (5 cols with Admin, 4 cols for Salesman)
+      // Dynamic Mobile Bottom Navigation Grid (3, 4, or 5 explicit Tailwind columns)
+      const navCols = 3 + (showStats ? 1 : 0) + (admin ? 1 : 0);
       const bnavGrid = document.getElementById('mobile-bottom-nav-grid');
-      if (bnavGrid) bnavGrid.className = admin ? 'grid grid-cols-5 h-[60px]' : 'grid grid-cols-4 h-[60px]';
+      if (bnavGrid) {
+        bnavGrid.className = navCols === 5 ? 'grid grid-cols-5 h-[60px]' : navCols === 4 ? 'grid grid-cols-4 h-[60px]' : 'grid grid-cols-3 h-[60px]';
+      }
+      toggleEl('bnav-btn-stats', showStats);
       toggleEl('bnav-btn-admin', admin);
       toggleEl('mob-sheet-brand-btn', admin);
 
+      // Desktop Nav & Hub Cards
+      toggleEl('nav-btn-stats', showStats);
       toggleEl('nav-btn-admin', admin);
       toggleEl('btn-brand-settings', admin);
       toggleEl('btn-save-crop', admin);
+      toggleEl('hub-card-stats', showStats);
       toggleEl('hub-card-admin', admin);
       toggleEl('hub-quick-upload', canEditRep);
       toggleEl('hub-quick-brand', admin);
 
-      const hubGrid = document.getElementById('hub-cards-grid');
-      if (hubGrid) hubGrid.className = admin ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6' : 'grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6';
+      const hubSubtitle = document.getElementById('hub-subtitle');
+      if (hubSubtitle) {
+        hubSubtitle.textContent = showStats
+          ? 'Create branded Johnson Bathware orders or analyze multi-year dealer sales growth across upcoming Financial Years.'
+          : 'Browse the Oct 2026 Johnson Bathware catalog, build BOQs, and create or export branded customer orders.';
+      }
+      const hubQuickTxt = document.getElementById('hub-quick-text');
+      if (hubQuickTxt) {
+        hubQuickTxt.textContent = canEditRep
+          ? 'Jump straight to uploading reports, reviewing orders, or branding.'
+          : 'Quickly review your saved orders or jump back into your catalog.';
+      }
 
-      toggleEl('stats-readonly-banner', !canEditRep);
+      const visibleHubCards = 1 + (showStats ? 1 : 0) + (admin ? 1 : 0);
+      const hubGrid = document.getElementById('hub-cards-grid');
+      if (hubGrid) {
+        hubGrid.className = visibleHubCards === 3
+          ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6'
+          : visibleHubCards === 2
+            ? 'grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6'
+            : 'grid grid-cols-1 max-w-xl mx-auto gap-4 sm:gap-6';
+      }
+
+      if (!showStats && activeMainSection === 'stats') {
+        switchMainSection('home');
+      }
+
+      toggleEl('stats-readonly-banner', showStats && !canEditRep);
       toggleEl('btn-stats-import', canEditRep);
       toggleEl('btn-stats-add-dealer', canEditRep);
       toggleEl('stats-add-fy-wrap', canEditRep);
@@ -2332,8 +2414,17 @@
 
     function renderAdminAll() {
       if (!isAdmin()) return;
+      const allSalesmen = usersList.filter(u => u.role === 'salesman');
+      const allowedSalesmen = allSalesmen.filter(u => u.canViewStats !== false);
+      const hiddenSalesmen = allSalesmen.length - allowedSalesmen.length;
+
       document.getElementById('adm-kpi-users').textContent = usersList.length;
-      document.getElementById('adm-kpi-salesmen').textContent = usersList.filter(u => u.role === 'salesman' && u.active !== false).length;
+      document.getElementById('adm-kpi-salesmen').textContent = allSalesmen.filter(u => u.active !== false).length;
+      const statsAccessKpi = document.getElementById('adm-kpi-stats-access');
+      if (statsAccessKpi) statsAccessKpi.textContent = `${allowedSalesmen.length} Stats ON • ${hiddenSalesmen} OFF`;
+      const statsSummary = document.getElementById('adm-stats-access-summary');
+      if (statsSummary) statsSummary.textContent = `${allowedSalesmen.length} Allowed • ${hiddenSalesmen} Hidden`;
+
       document.getElementById('adm-kpi-orders').textContent = ordersCache.length;
       document.getElementById('adm-kpi-order-val').textContent = formatCompactINR(ordersCache.reduce((s, o) => s + Number(o.grandTotal || 0), 0));
       renderAdminUsers();
@@ -2342,11 +2433,34 @@
       renderAdminAudit();
     }
 
+    function bulkSetStatsAccess(allow) {
+      if (!isAdmin()) return;
+      const salesmen = usersList.filter(u => u.role === 'salesman');
+      if (!salesmen.length) { showToast('No salesman accounts found', 'warn'); return; }
+      askConfirm(
+        allow ? 'Allow Statistics for All Salesmen?' : 'Hide Statistics from All Salesmen?',
+        allow
+          ? `Turn ON Sales Statistics visibility for all ${salesmen.length} salesman account(s)?`
+          : `Hide Sales Statistics from all ${salesmen.length} salesman account(s)? They will only see Make Order.`,
+        () => {
+          salesmen.forEach(u => { u.canViewStats = !!allow; });
+          safeLSSet(STORE_KEYS.users, usersList);
+          logAudit('STATS_ACCESS_BULK', `${allow ? 'Enabled' : 'Disabled'} Sales Statistics for all ${salesmen.length} salesman account(s)`);
+          renderAdminAll();
+          showToast(`Statistics ${allow ? 'allowed' : 'hidden'} for all salesmen`);
+        }
+      );
+    }
+
     function renderAdminUsers() {
       const q = (document.getElementById('adm-user-search')?.value || '').toLowerCase().trim();
       const rf = document.getElementById('adm-user-role-filter')?.value || 'All';
+      const sf = document.getElementById('adm-user-stats-filter')?.value || 'All';
       const filtered = usersList.filter(u => {
         if (rf !== 'All' && u.role !== rf) return false;
+        const allowed = userHasStatsAccess(u);
+        if (sf === 'allowed' && !allowed) return false;
+        if (sf === 'hidden' && allowed) return false;
         if (q && !`${u.name} ${u.loginId} ${u.territory || ''} ${u.phone || ''}`.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -2356,6 +2470,7 @@
         const os = ordersCache.filter(o => o.createdBy === u.loginId);
         const val = os.reduce((s, o) => s + Number(o.grandTotal || 0), 0);
         const isSelf = currentUser && u.id === currentUser.id;
+        const hasStats = userHasStatsAccess(u);
         return `<tr class="hover:bg-gray-50">
           <td class="py-2.5 px-3 sticky-col bg-white min-w-[140px]">
             <div class="font-bold text-jbdDark">${escapeHtml(u.name)}${isSelf ? ' <span class="text-[9px] text-jbdRed">(You)</span>' : ''}</div>
@@ -2373,6 +2488,11 @@
             <div class="text-[10px] text-gray-500">${formatINR(val)}</div>
           </td>
           <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
+            ${u.role === 'admin'
+              ? `<span class="inline-flex items-center min-h-[30px] px-2.5 py-1 rounded-full text-[10px] font-bold border bg-slate-100 text-slate-600 border-slate-200">Always On</span>`
+              : `<button type="button" data-uid="${escapeHtml(u.id)}" class="adm-toggle-stats min-h-[30px] px-2.5 py-1 rounded-full text-[10px] font-bold border transition ${hasStats ? 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' : 'bg-gray-100 text-gray-500 border-gray-300 hover:bg-gray-200'}">${hasStats ? '📊 Allowed' : '🚫 Hidden'}</button>`}
+          </td>
+          <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
             <button type="button" data-uid="${escapeHtml(u.id)}" class="adm-toggle-active min-h-[30px] px-2.5 py-1 rounded-full text-[10px] font-bold border ${u.active !== false ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-gray-100 text-gray-500 border-gray-300'}">${u.active !== false ? 'Active' : 'Disabled'}</button>
           </td>
           <td class="py-2.5 px-3 text-center whitespace-nowrap">
@@ -2381,18 +2501,26 @@
             ${!isSelf ? `<button type="button" data-uid="${escapeHtml(u.id)}" class="adm-del-user min-h-[32px] px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-jbdRed text-[11px] font-bold">Del</button>` : ''}
           </td>
         </tr>`;
-      }).join('') || `<tr><td colspan="7" class="py-8 text-center text-gray-400">No users match your filter.</td></tr>`;
+      }).join('') || `<tr><td colspan="8" class="py-8 text-center text-gray-400">No users match your filter.</td></tr>`;
 
       const findU = id => usersList.find(x => x.id === id);
       tbody.querySelectorAll('.adm-edit-user').forEach(b => b.addEventListener('click', () => { const u = findU(b.dataset.uid); if (u) openAdminUserModal(u); }));
       tbody.querySelectorAll('.adm-reset-pw').forEach(b => b.addEventListener('click', () => { const u = findU(b.dataset.uid); if (u) openResetPasswordModal(u); }));
+      tbody.querySelectorAll('.adm-toggle-stats').forEach(b => b.addEventListener('click', () => {
+        const u = findU(b.dataset.uid); if (!u || u.role === 'admin') return;
+        u.canViewStats = u.canViewStats === false;
+        safeLSSet(STORE_KEYS.users, usersList);
+        logAudit('STATS_ACCESS', `${u.canViewStats ? 'Allowed' : 'Hid'} Sales Statistics for ${u.loginId} (${u.name})`);
+        renderAdminAll();
+        showToast(`Statistics ${u.canViewStats ? 'allowed' : 'hidden'} for ${u.name}`);
+      }));
       tbody.querySelectorAll('.adm-toggle-active').forEach(b => b.addEventListener('click', () => {
         const u = findU(b.dataset.uid); if (!u) return;
         if (currentUser && u.id === currentUser.id) { showToast('Cannot disable your own Admin account', 'warn'); return; }
         u.active = u.active === false;
         safeLSSet(STORE_KEYS.users, usersList);
         logAudit('USER_STATUS', `${u.active ? 'Enabled' : 'Disabled'} ${u.loginId}`);
-        renderAdminUsers();
+        renderAdminAll();
         showToast(`${u.loginId} is now ${u.active ? 'Active' : 'Disabled'}`);
       }));
       tbody.querySelectorAll('.adm-del-user').forEach(b => b.addEventListener('click', () => {
@@ -2409,6 +2537,21 @@
       }));
     }
 
+    function syncAdminModalStatsToggle() {
+      const role = document.getElementById('au-role')?.value || 'salesman';
+      const cb = document.getElementById('au-can-stats');
+      const note = document.getElementById('au-can-stats-note');
+      if (!cb) return;
+      if (role === 'admin') {
+        cb.checked = true;
+        cb.disabled = true;
+        if (note) note.textContent = 'Admin accounts always have full access to Sales Statistics.';
+      } else {
+        cb.disabled = false;
+        if (note) note.textContent = 'Uncheck to completely hide the Statistics tab, charts, and dealer sales data for this salesman.';
+      }
+    }
+
     function openAdminUserModal(existing = null) {
       if (!isAdmin()) { showToast('Admin access required', 'error'); return; }
       document.getElementById('admin-user-modal-title').textContent = existing ? `Edit User — ${existing.loginId}` : 'Add New Salesman';
@@ -2420,10 +2563,14 @@
       document.getElementById('au-phone').value = existing ? (existing.phone || '') : '';
       document.getElementById('au-territory').value = existing ? (existing.territory || '') : '';
       document.getElementById('au-max-disc').value = existing ? (existing.maxDiscountPct ?? 20) : (appSettings.defaultMaxDiscountPct ?? 20);
+      document.getElementById('au-can-stats').checked = existing
+        ? (existing.role === 'admin' ? true : existing.canViewStats !== false)
+        : (appSettings.defaultCanViewStats !== false);
       document.getElementById('au-active').checked = existing ? existing.active !== false : true;
       document.getElementById('au-pw-wrap').classList.toggle('hidden', !!existing);
       document.getElementById('au-password').required = !existing;
       document.getElementById('au-password').value = existing ? '' : generateStrongPassword();
+      syncAdminModalStatsToggle();
       document.getElementById('admin-user-modal').classList.remove('hidden');
     }
     function closeAdminUserModal() { document.getElementById('admin-user-modal').classList.add('hidden'); }
@@ -2439,8 +2586,13 @@
     }
     function closeResetPasswordModal() { document.getElementById('admin-reset-pw-modal').classList.add('hidden'); }
 
-    function showShareCredsModal(name, loginId, plainPw, role, phone) {
-      document.getElementById('ac-summary-text').value = `*PHS by S Das — Login Credentials*\nName: ${name}\nRole: ${role.toUpperCase()}\nLogin ID: ${loginId}\nPassword: ${plainPw}\n\nNote: Salesman reports are protected (Read-Only). Keep credentials confidential.`;
+    function showShareCredsModal(name, loginId, plainPw, role, phone, canStats = true) {
+      const accessLine = role === 'admin'
+        ? 'Access: Full Admin Control (Orders + Statistics + Team)'
+        : canStats
+          ? `Access: Make Order + Sales Statistics (${appSettings.lockReportsForSalesman ? 'Read-Only' : 'Editable'})`
+          : 'Access: Make Order only (Sales Statistics hidden by Admin)';
+      document.getElementById('ac-summary-text').value = `*PHS by S Das — Login Credentials*\nName: ${name}\nRole: ${role.toUpperCase()}\nLogin ID: ${loginId}\nPassword: ${plainPw}\n${accessLine}\n\nNote: Keep your login credentials confidential.`;
       document.getElementById('ac-phone').value = phone || '';
       document.getElementById('admin-creds-modal').classList.remove('hidden');
     }
@@ -2547,6 +2699,7 @@
       const lr = document.getElementById('adm-set-lock-reports'); if (lr) lr.checked = appSettings.lockReportsForSalesman !== false;
       const ae = document.getElementById('adm-set-allow-export'); if (ae) ae.checked = appSettings.allowSalesmanExport !== false;
       const ls = document.getElementById('adm-set-lock-status'); if (ls) ls.checked = appSettings.lockOrderStatusForSalesman !== false;
+      const ds = document.getElementById('adm-set-default-stats'); if (ds) ds.checked = appSettings.defaultCanViewStats !== false;
       const dd = document.getElementById('adm-set-default-disc'); if (dd) dd.value = Number(appSettings.defaultMaxDiscountPct ?? 20);
     }
 
@@ -2555,9 +2708,10 @@
       appSettings.lockReportsForSalesman = document.getElementById('adm-set-lock-reports').checked;
       appSettings.allowSalesmanExport = document.getElementById('adm-set-allow-export').checked;
       appSettings.lockOrderStatusForSalesman = document.getElementById('adm-set-lock-status').checked;
+      appSettings.defaultCanViewStats = document.getElementById('adm-set-default-stats').checked;
       appSettings.defaultMaxDiscountPct = Math.max(0, Math.min(50, Number(document.getElementById('adm-set-default-disc').value) || 0));
       safeLSSet(STORE_KEYS.settings, appSettings);
-      logAudit('SETTINGS_UPDATE', `ReportLock=${appSettings.lockReportsForSalesman}, AllowExport=${appSettings.allowSalesmanExport}, DefaultDisc=${appSettings.defaultMaxDiscountPct}%`);
+      logAudit('SETTINGS_UPDATE', `ReportLock=${appSettings.lockReportsForSalesman}, AllowExport=${appSettings.allowSalesmanExport}, DefaultStats=${appSettings.defaultCanViewStats}, DefaultDisc=${appSettings.defaultMaxDiscountPct}%`);
       applyRoleUI();
       showToast('Admin controls updated');
     }
@@ -4647,12 +4801,17 @@
     }
 
     function updateHubSummaryCards() {
-      const agg = getStatsAggregates();
       const el = id => document.getElementById(id);
-      if (el('hub-stats-parties')) el('hub-stats-parties').textContent = statsStore.parties.length;
-      if (el('hub-stats-growth')) {
-        el('hub-stats-growth').textContent = `${agg.pct >= 0 ? '+' : ''}${agg.pct.toFixed(2)}%`;
-        el('hub-stats-growth').className = `text-base font-extrabold tabular-nums ${agg.pct >= 0 ? 'text-emerald-700' : 'text-jbdRed'}`;
+      if (canViewStats()) {
+        const agg = getStatsAggregates();
+        if (el('hub-stats-parties')) el('hub-stats-parties').textContent = statsStore.parties.length;
+        if (el('hub-stats-growth')) {
+          el('hub-stats-growth').textContent = `${agg.pct >= 0 ? '+' : ''}${agg.pct.toFixed(2)}%`;
+          el('hub-stats-growth').className = `text-base font-extrabold tabular-nums ${agg.pct >= 0 ? 'text-emerald-700' : 'text-jbdRed'}`;
+        }
+      } else {
+        if (el('hub-stats-parties')) el('hub-stats-parties').textContent = '—';
+        if (el('hub-stats-growth')) el('hub-stats-growth').textContent = '—';
       }
       updateBadges();
     }
@@ -4716,6 +4875,7 @@
     }
 
     function switchStatsTab(tab) {
+      if (!canViewStats()) { showToast('Access denied: Sales Statistics is disabled for your account', 'error'); return; }
       activeStatsTab = tab;
       ['overview', 'yearly', 'matrix', 'monthly'].forEach(t => {
         document.getElementById(`stab-${t}`).classList.toggle('hidden', t !== tab);
@@ -4730,6 +4890,7 @@
     }
 
     function renderStatsAll() {
+      if (currentUser && !canViewStats()) return;
       renderFYControls();
       const agg = getStatsAggregates();
       document.getElementById('stats-header-title').textContent = `${statsStore.meta.branch || 'PHS BANKURA'} — JOHNSON BATHROOMS SALES COMPARISON`;
@@ -4776,7 +4937,7 @@
 
     function destroyChart(key) { if (chartInstances[key]) { chartInstances[key].destroy(); delete chartInstances[key]; } }
     function renderStatsCharts() {
-      if (!window.Chart) return;
+      if (!window.Chart || (currentUser && !canViewStats())) return;
       const agg = getStatsAggregates();
       const c1 = document.getElementById('chart-total-sales');
       if (c1) {
@@ -4800,6 +4961,7 @@
     }
 
     function renderYearlyTable() {
+      if (currentUser && !canViewStats()) return;
       const agg = getStatsAggregates();
       const pillsBox = document.getElementById('stats-status-pills');
       if (pillsBox) {
@@ -4873,6 +5035,7 @@
       renderMatrixView();
     }
     function renderMatrixView() {
+      if (currentUser && !canViewStats()) return;
       const selFYs = getActiveFYs();
       const nYears = Math.max(1, selFYs.length - 1);
       const q = (document.getElementById('matrix-search')?.value || '').toLowerCase().trim();
@@ -4937,6 +5100,7 @@
       return out;
     }
     function renderMonthlyView() {
+      if (currentUser && !canViewStats()) return;
       const selFYs = getActiveFYs();
       const baseFY = statsStore.meta.baseFY || selFYs[0], compFY = statsStore.meta.compFY || selFYs[selFYs.length - 1];
       const dealerKey = document.getElementById('monthly-dealer-select')?.value || '__ALL__';
@@ -5046,7 +5210,7 @@
       });
     }
     function queueUploadFiles(files) {
-      if (!files || !files.length) return;
+      if (!canEditReports() || !files || !files.length) return;
       Array.from(files).forEach(file => {
         const guessedFY = normalizeFYLabel(file.name) || 'FY 27-28';
         pendingUploadFiles.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 6), file, fy: guessedFY });
@@ -5211,7 +5375,7 @@
 
     // --- STATISTICS EXPORTS ---
     async function exportStatsExcel() {
-      if (!canExportReports()) { showToast('Exports disabled by Admin', 'error'); return; }
+      if (!canViewStats() || !canExportReports()) { showToast('Access denied or exports disabled by Admin', 'error'); return; }
       if (!window.ExcelJS) { exportStatsCSV(); return; }
       const agg = getStatsAggregates(), selFYs = getActiveFYs();
       const wb = new ExcelJS.Workbook();
@@ -5247,7 +5411,7 @@
       showToast('Exported Multi-FY Excel (.xlsx)!');
     }
     async function exportStatsPDF() {
-      if (!canExportReports()) { showToast('Exports disabled by Admin', 'error'); return; }
+      if (!canViewStats() || !canExportReports()) { showToast('Access denied or exports disabled by Admin', 'error'); return; }
       if (!window.jspdf?.jsPDF) { printDocument(); return; }
       const agg = getStatsAggregates();
       const { jsPDF } = window.jspdf;
@@ -5270,7 +5434,7 @@
       showToast('Exported Statistics PDF!');
     }
     async function exportDealerMonthlyPDF() {
-      if (!canExportReports()) { showToast('Exports disabled by Admin', 'error'); return; }
+      if (!canViewStats() || !canExportReports()) { showToast('Access denied or exports disabled by Admin', 'error'); return; }
       if (!window.jspdf?.jsPDF) { printDocument(); return; }
       const selFYs = getActiveFYs(), dealerKey = document.getElementById('monthly-dealer-select').value || '__ALL__';
       const data = getDealerMonthlyData(dealerKey, selFYs);
@@ -5291,7 +5455,7 @@
       showToast('Exported Dealer Monthly PDF!');
     }
     function exportStatsCSV() {
-      if (!canExportReports()) { showToast('Exports disabled by Admin', 'error'); return; }
+      if (!canViewStats() || !canExportReports()) { showToast('Access denied or exports disabled by Admin', 'error'); return; }
       const agg = getStatsAggregates();
       let csv = `\uFEFFParty Name,${agg.baseFY} Qty,${agg.baseFY} Amt,${agg.compFY} Qty,${agg.compFY} Amt,Amt Diff,Growth %,Status\n`;
       agg.rows.forEach(p => { csv += `"${p.name.replace(/"/g, '""')}",${p.q1},${p.a1},${p.q2},${p.a2},${p.aDiff.toFixed(2)},${p.pct === null ? 'New' : p.pct.toFixed(2) + '%'},${p.status}\n`; });
@@ -5299,7 +5463,7 @@
       showToast('Exported CSV!');
     }
     function copyStatsWhatsApp() {
-      if (!canExportReports()) { showToast('Exports disabled by Admin', 'error'); return; }
+      if (!canViewStats() || !canExportReports()) { showToast('Access denied or exports disabled by Admin', 'error'); return; }
       const agg = getStatsAggregates();
       const txt = `*${statsStore.meta.branch || 'PHS BANKURA'} — SALES SUMMARY*\n${agg.baseFY}: ${formatINR2(agg.sumA1)} (${formatNum(agg.sumQ1)} qty)\n${agg.compFY}: ${formatINR2(agg.sumA2)} (${formatNum(agg.sumQ2)} qty)\nNet Growth: *${agg.diffA >= 0 ? '+' : ''}${formatINR2(agg.diffA)} (${agg.pct >= 0 ? '+' : ''}${agg.pct.toFixed(2)}%)*\nParties: ${agg.rows.length} (Growth ${agg.counts.Growth}, New ${agg.counts.New}, Degrowth ${agg.counts.Degrowth}, Lost ${agg.counts['Inactive / Lost']})`;
       copyPlainText(txt, 'Sales summary copied for WhatsApp!');
@@ -5310,6 +5474,7 @@
     // =========================================================================
     function switchMainSection(sec) {
       if (sec === 'admin' && !isAdmin()) { showToast('Access denied: Admin only', 'error'); return; }
+      if (sec === 'stats' && !canViewStats()) { showToast('Access denied: Sales Statistics is disabled by Admin for your account', 'error'); return; }
       activeMainSection = sec;
       document.getElementById('home-hub').classList.toggle('hidden', sec !== 'home');
       document.getElementById('home-workspace').classList.toggle('hidden', sec !== 'order');
@@ -5319,20 +5484,23 @@
       const mobBar = document.getElementById('mobile-pane-bar');
       if (mobBar) mobBar.classList.toggle('hidden', sec !== 'order');
 
-      // Desktop Top Nav highlight
+      // Desktop Top Nav & Mobile Bottom Nav highlights (preserving role visibility)
       ['home', 'order', 'stats', 'admin'].forEach(k => {
-        const btn = document.getElementById(`nav-btn-${k}`); if (!btn) return;
-        const hideCls = k === 'admin' && !isAdmin() ? 'hidden ' : '';
-        btn.className = k === sec
-          ? `${hideCls}px-3 py-1.5 rounded-lg text-xs font-bold bg-jbdDark text-white transition`
-          : `${hideCls}px-3 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-jbdDark transition`;
+        const isHidden = (k === 'admin' && !isAdmin()) || (k === 'stats' && !canViewStats());
+        const hideCls = isHidden ? 'hidden ' : '';
+        const btn = document.getElementById(`nav-btn-${k}`);
+        if (btn) {
+          btn.className = k === sec
+            ? `${hideCls}px-3 py-1.5 rounded-lg text-xs font-bold bg-jbdDark text-white transition`
+            : `${hideCls}px-3 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-jbdDark transition`;
+        }
 
-        // Mobile Bottom Nav highlight
-        const bBtn = document.getElementById(`bnav-btn-${k}`); if (!bBtn) return;
-        const bHideCls = k === 'admin' && !isAdmin() ? 'hidden ' : '';
-        bBtn.className = k === sec
-          ? `${bHideCls}relative flex flex-col items-center justify-center gap-0.5 text-jbdRed font-extrabold text-[10px] transition`
-          : `${bHideCls}relative flex flex-col items-center justify-center gap-0.5 text-gray-500 font-semibold text-[10px] transition`;
+        const bBtn = document.getElementById(`bnav-btn-${k}`);
+        if (bBtn) {
+          bBtn.className = k === sec
+            ? `${hideCls}relative flex flex-col items-center justify-center gap-0.5 text-jbdRed font-extrabold text-[10px] transition`
+            : `${hideCls}relative flex flex-col items-center justify-center gap-0.5 text-gray-500 font-semibold text-[10px] transition`;
+        }
       });
 
       if (sec === 'order') switchMobilePane(activeMobilePane);
@@ -5392,6 +5560,7 @@
 
     function bindStaticListeners() {
       document.getElementById('login-form').addEventListener('submit', handleLoginSubmit);
+      document.getElementById('au-role').addEventListener('change', syncAdminModalStatsToggle);
       document.getElementById('confirm-ok-btn').addEventListener('click', () => {
         const fn = confirmCallback; closeConfirmModal(); if (typeof fn === 'function') fn();
       });
@@ -5501,13 +5670,17 @@
         const phone = document.getElementById('au-phone').value.trim();
         const territory = document.getElementById('au-territory').value.trim();
         const maxDiscountPct = Math.max(0, Math.min(50, Number(document.getElementById('au-max-disc').value) || 0));
+        const canStats = role === 'admin' ? true : document.getElementById('au-can-stats').checked;
         const active = document.getElementById('au-active').checked;
         if (editId) {
           const u = usersList.find(x => x.id === editId); if (!u) return;
           if (u.id === currentUser?.id && (!active || role !== 'admin')) { showToast('Cannot demote/disable your own Admin session', 'warn'); return; }
-          u.name = name; u.role = role; u.phone = phone; u.territory = territory; u.maxDiscountPct = role === 'admin' ? 50 : maxDiscountPct; u.active = active;
+          u.name = name; u.role = role; u.phone = phone; u.territory = territory;
+          u.maxDiscountPct = role === 'admin' ? 50 : maxDiscountPct;
+          u.canViewStats = canStats;
+          u.active = active;
           safeLSSet(STORE_KEYS.users, usersList);
-          logAudit('USER_UPDATE', `Updated ${u.loginId} (${role}, MaxDisc ${u.maxDiscountPct}%)`);
+          logAudit('USER_UPDATE', `Updated ${u.loginId} (${role}, MaxDisc ${u.maxDiscountPct}%, Stats=${canStats ? 'Allowed' : 'Hidden'})`);
           closeAdminUserModal(); renderAdminAll(); showToast(`Updated ${u.loginId}`);
         } else {
           const plainPw = document.getElementById('au-password').value;
@@ -5515,11 +5688,25 @@
           if (plainPw.length < 4) { showToast('Password must be 4+ characters', 'warn'); return; }
           if (usersList.some(x => x.loginId.toLowerCase() === loginId)) { showToast(`Login ID "${loginId}" already exists`, 'error'); return; }
           const salt = generateSalt();
-          usersList.push({ id: 'usr_' + Date.now(), loginId, name, role, phone, territory, maxDiscountPct: role === 'admin' ? 50 : maxDiscountPct, active, salt, passwordHash: await hashPassword(plainPw, salt), createdAt: new Date().toISOString(), lastLogin: '' });
+          usersList.push({
+            id: 'usr_' + Date.now(),
+            loginId,
+            name,
+            role,
+            phone,
+            territory,
+            maxDiscountPct: role === 'admin' ? 50 : maxDiscountPct,
+            canViewStats: canStats,
+            active,
+            salt,
+            passwordHash: await hashPassword(plainPw, salt),
+            createdAt: new Date().toISOString(),
+            lastLogin: ''
+          });
           safeLSSet(STORE_KEYS.users, usersList);
-          logAudit('USER_CREATE', `Created ${role} ${loginId} (${name})`);
+          logAudit('USER_CREATE', `Created ${role} ${loginId} (${name}, Stats=${canStats ? 'Allowed' : 'Hidden'})`);
           closeAdminUserModal(); renderAdminAll(); updateBadges();
-          showShareCredsModal(name, loginId, plainPw, role, phone);
+          showShareCredsModal(name, loginId, plainPw, role, phone, canStats);
           showToast(`Created account for ${name}!`);
         }
       });
@@ -5535,7 +5722,7 @@
         u.salt = generateSalt(); u.passwordHash = await hashPassword(p1, u.salt);
         safeLSSet(STORE_KEYS.users, usersList);
         logAudit('PASSWORD_RESET', `Reset password for ${u.loginId}`);
-        closeResetPasswordModal(); showShareCredsModal(u.name, u.loginId, p1, u.role, u.phone);
+        closeResetPasswordModal(); showShareCredsModal(u.name, u.loginId, p1, u.role, u.phone, userHasStatsAccess(u));
         showToast(`Password reset for ${u.loginId}`);
       });
 
